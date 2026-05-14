@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SIRTIKA Revenue Growth Architecture — Build a predictable Sales Operating Model. Start with Diagnosys to identify gaps, then install a system that drives revenue predictability.">
+<meta property="og:title" content="SIRTIKA — Build a Predictable Sales Operating Model">
+<meta property="og:description" content="Not training. Not coaching. The system itself. SIRTIKA installs the operating architecture that makes revenue repeatable, measurable, and scalable.">
+<meta property="og:type" content="website">
+<title>SIRTIKA — Build a Predictable Sales Operating Model</title>
+<style>
+  /* ============ WARM CREAM/BROWN PALETTE ============ */
+  :root {
+    --cream-bg: #F5EFE5;
+    --cream-card: #FAF6EE;
+    --cream-deep: #ECE3D1;
+    --brown-deep: #3D2818;
+    --brown-mid: #5C3D24;
+    --brown-text: #2A1810;
+    --brown-soft: #8B6F4E;
+    --gold: #B08D4E;
+    --gold-deep: #8E6B2E;
+    --rust: #A05A3C;
+    --terracotta: #C97A56;
+    --warn-bg: #FBF3D9;
+    --warn-border: #D4B45C;
+    --line: #D9CDB8;
+    --shadow: rgba(60, 40, 24, 0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, 'Segoe UI', Arial, sans-serif;
+    color: var(--brown-text);
+    background: var(--cream-bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ============ STICKY NAV ============ */
+  .topnav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--cream-card);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 12px var(--shadow);
+  }
+  .topnav .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--brown-deep);
+  }
+  .topnav .brand-icon {
+    width: 28px; height: 28px;
+  }
+  .topnav .brand-name {
+    font-family: 'Georgia', serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.3px;
+  }
+  .topnav .brand-tag {
+    font-style: italic;
+    color: var(--gold);
+    font-size: 0.75rem;
+    margin-left: 4px;
+  }
+  .topnav .nav-links {
+    display: flex;
+    gap: 6px;
+    font-size: 0.85rem;
+  }
+  .topnav .nav-links a {
+    color: var(--brown-mid);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+  .topnav .nav-links a:hover {
+    background: var(--cream-deep);
+    color: var(--brown-deep);
+  }
+  .topnav .cta-link {
+    background: var(--brown-deep);
+    color: var(--cream-card) !important;
+    padding: 8px 16px !important;
+  }
+  .topnav .cta-link:hover {
+    background: var(--gold-deep);
+    color: var(--cream-card) !important;
+  }
+  @media (max-width: 720px) {
+    .topnav .brand-tag { display: none; }
+    .topnav .nav-links { gap: 2px; }
+    .topnav .nav-links a { padding: 6px 8px; font-size: 0.78rem; }
+    .topnav .cta-link { padding: 6px 12px !important; }
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    background: var(--cream-bg);
+    padding: 80px 24px 64px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at top right, rgba(176,141,78,0.08), transparent 60%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .hero .logo-mark {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 28px;
+  }
+  .hero .eyebrow {
+    color: var(--gold-deep);
+    font-weight: 700;
+    letter-spacing: 3px;
+    font-size: 0.78rem;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: 'Georgia', serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    line-height: 1.15;
+    color: var(--brown-deep);
+    margin-bottom: 24px;
+  }
+  .hero .subtitle {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    color: var(--gold-deep);
+    max-width: 720px;
+    margin: 0 auto 36px;
+    line-height: 1.5;
+  }
+  .hero .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .hero .tag {
+    border: 1px solid var(--line);
+    color: var(--brown-mid);
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    background: var(--cream-card);
+  }
+  .hero .tag.primary {
+    background: var(--brown-deep);
+    color: var(--cream-card);
+    border-color: var(--brown-deep);
+  }
+  .hero .author-line {
+    margin-top: 24px;
+    color: var(--brown-mid);
+    font-size: 0.9rem;
+  }
+  .hero .author-line a {
+    color: var(--gold-deep);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  /* ============ SECTIONS ============ */
+  .section {
+    padding: 72px 24px;
+  }
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .section-head {
+    margin-bottom: 40px;
+  }
+  .section-head h2 {
+    font-family: 'Georgia', serif;
+    font-weight: 700;
+    font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+    color: var(--brown-deep);
+    line-height: 1.2;
+    margin-bottom: 14px;
+  }
+  .section-head h2 em {
+    font-style: italic;
+    color: var(--gold-deep);
+  }
+  .section-head .lead {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--gold-deep);
+    margin-bottom: 18px;
+  }
+  .section-head p {
+    color: var(--brown-mid);
+    font-size: 1rem;
+    max-width: 720px;
+    line-height: 1.65;
+  }
+
+  /* Alternating section backgrounds */
+  .section.alt {
+    background: var(--cream-card);
+  }
+  .section.dark {
+    background: var(--brown-deep);
+    color: var(--cream-card);
+  }
+  .section.dark h2 { color: var(--cream-card); }
+  .section.dark .lead { color: var(--gold); }
+  .section.dark p { color: var(--cream-deep); }
+
+  /* ============ PROCESS STEPS (Diagnosys → Design → Deploy → Predictability) ============ */
+  .process {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: 1fr;
+    margin-top: 30px;
+  }
+  @media (min-width: 700px) { .process { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .process { grid-template-columns: repeat(4, 1fr); } }
+
+  .process-step {
+    background: var(--cream-card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 24px 20px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .process-step:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px var(--shadow);
+  }
+  .process-step .step-icon {
+    width: 56px; height: 56px;
+    margin: 0 auto 16px;
+    background: var(--brown-deep);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .process-step h3 {
+    font-family: 'Georgia', serif;
+    font-weight: 700;
+    color: var(--brown-deep);
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+  .process-step p {
+    color: var(--brown-mid);
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  /* ============ CALLOUT BOX (problem statement, key message) ============ */
+  .callout {
+    background: var(--warn-bg);
+    border-left: 4px solid var(--warn-border);
+    padding: 18px 22px;
+    border-radius: 6px;
+    margin-top: 32px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .callout-icon {
+    flex-shrink: 0;
+    width: 22px; height: 22px;
+    margin-top: 2px;
+  }
+  .callout strong {
+    display: block;
+    color: var(--brown-deep);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .callout p {
+    color: var(--brown-mid);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  /* ============ FOUR-PROBLEM GRID ============ */
+  .problem-grid {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: 1fr;
+    margin-top: 32px;
+  }
+  @media (min-width: 700px) { .problem-grid { grid-template-columns: 1fr 1fr; } }
+  .problem-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .problem-icon {
+    flex-shrink: 0;
+    width: 44px; height: 44px;
+    background: var(--cream-deep);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--brown-deep);
+  }
+  .problem-item h3 {
+    font-family: 'Georgia', serif;
+    font-weight: 700;
+    color: var(--brown-deep);
+    margin-bottom: 6px;
+    font-size: 1.05rem;
+  }
+  .problem-item p {
+    color: var(--brown-mid);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  /* Quote block */
+  .pull-quote {
+    margin: 40px 0 0;
+    padding: 24px 28px;
+    border-left: 4px solid var(--gold);
+    background: var(--cream-deep);
+    border-radius: 0 8px 8px 0;
+  }
+  .pull-quote p {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    color: var(--brown-deep);
+    font-size: 1.1rem;
+    line-height: 1.5;
+  }
+
+  /* ============ CRM VS SOM COMPARE ============ */
+  .compare {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: 1fr;
+    margin-top: 32px;
+  }
+  @media (min-width: 800px) { .compare { grid-template-columns: 1fr 1fr; } }
+  .compare-card {
+    background: var(--cream-card);
+    border-radius: 10px;
+    padding: 28px 26px;
+    border: 1px solid var(--line);
+  }
+  .compare-card .label {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .compare-card.crm .label {
+    background: var(--cream-deep);
+    color: var(--brown-mid);
+  }
+  .compare-card.som .label {
+    background: var(--brown-deep);
+    color: var(--cream-card);
+  }
+  .compare-card h3 {
+    font-family: 'Georgia', serif;
+    font-weight: 700;
+    color: var(--brown-deep);
+    font-size: 1.3rem;
+    margin-bottom: 18px;
+  }
+  .compare-card ul {
+    list-style: none;
+  }
+  .compare-card li {
+    padding: 8px 0 8px 26px;
+    position: relative;
+    color: var(--brown-mid);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .compare-card li::before {
+    position: absolute;
+    left: 0;
+    top: 8px;
+    font-weight: 700;
+  }
+  .compare-card.crm li::before {
+    content: '○';
+    color: var(--brown-soft);
+  }
+  .compare-card.som li::before {
+    content: '●';
+    color: var(--gold);
+  }
+  .compare-card .note {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--brown-soft);
+    line-height: 1.5;
+  }
+
+  /* ============ DIAGNOSYS PILLARS ============ */
+  .pillars {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: 1fr;
+    margin-top: 32px;
+  }
+  @media (min-width: 600px) { .pillars { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 980px) { .pillars { grid-template-columns: repeat(5, 1fr); } }
+
+  .pillar {
+    background: var(--cream-card);
+    border-top: 3px solid var(--gold);
+    border-radius: 4px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+  .pillar-icon {
+    width: 36px; height: 36px;
+    margin: 0 auto 10px;
+    color: var(--brown-deep);
+  }
+  .pillar h4 {
+    font-family: 'Georgia', serif;
+    font-weight: 700;
+    color: var(--brown-deep);
+    font-size: 0.92rem;
+    margin-bottom: 6px;
+  }
+  .pillar p {
+    font-size: 0.8rem;
+    color: var(--brown-mid);
+    line-height: 1.4;
+  }
+
+  /* Diagnosys outputs */
+  .outputs {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: 1fr;
+    margin-top: 32px;
+  }
+  @media (min-width: 700px) { .outputs { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .outputs { grid-template-columns: 1fr 1fr 1fr 1fr; } }
+
+  .output-card {
+    background: var(--cream-bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 20px 18px;
+  }
+  .output-card .num {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .output-card h4 {
+    font-family: 'Georgia', serif;
+    font-weight: 700;
+    color: var(--brown-deep);
+    font-size: 1rem;
+    margin-bottom: 8px;
+  }
+  .output-card p {
+    color: var(--brown-mid);
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  /* ============ DELIVERABLES (24 items, grouped) ============ */
+  .deliverables-section {
+    margin-top: 32px;
+  }
+  .deliverables-group {
+    background: var(--cream-card);
+    border-radius: 12px;
+    padding: 32px 28px;
+    margin-bottom: 24px;
+  }
+  .deliverables-group .group-label {
+    display: inline-block;
+    background: var(--rust);
+    color: var(--cream-card);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    font-size: 0.78rem;
+    padding: 6px 16px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+  }
+  .deliverables-group.govern .group-label { background: var(--brown-mid); }
+  .deliverables-group.scale .group-label { background: var(--gold-deep); }
+  .deliverables-grid {
+    display: grid;
+    gap: 4px;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 720px) { .deliverables-grid { grid-template-columns: 1fr 1fr; } }
+  .deliverable {
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+  }
+  .deliverable:first-child,
+  .deliverables-grid > .deliverable:nth-child(2) { /* first row */
+    border-top: 1px solid var(--line);
+  }
+  .deliverable .num {
+    color: var(--brown-soft);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .deliverable h4 {
+    font-family: 'Georgia', serif;
+    font-weight: 700;
+    color: var(--brown-deep);
+    font-size: 1rem;
+    margin-bottom: 6px;
+  }
+  .deliverable p {
+    color: var(--brown-mid);
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+  .deliverables-note {
+    margin-top: 24px;
+    padding: 14px 18px;
+    background: #DEE9F3;
+    border-radius: 6px;
+    color: var(--brown-deep);
+    font-size: 0.92rem;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .deliverables-note-icon {
+    flex-shrink: 0;
+    width: 20px; height: 20px;
+    color: #4A6FA0;
+  }
+
+  /* ============ BEFORE / AFTER / WHAT CHANGES ============ */
+  .change-grid {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: 1fr;
+    margin-top: 32px;
+    background: var(--cream-card);
+    padding: 28px;
+    border-radius: 12px;
+  }
+  @media (min-width: 800px) { .change-grid { grid-template-columns: 1fr 1fr 1fr; } }
+  .change-col h4 {
+    font-family: 'Georgia', serif;
+    font-weight: 700;
+    color: var(--brown-deep);
+    font-size: 1.05rem;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--gold);
+  }
+  .change-col ul {
+    list-style: none;
+  }
+  .change-col li {
+    padding: 6px 0 6px 20px;
+    position: relative;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--brown-mid);
+  }
+  .change-col li::before {
+    content: '•';
+    position: absolute;
+    left: 4px;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  /* ============ CTA ============ */
+  .cta {
+    background: linear-gradient(135deg, var(--brown-deep) 0%, var(--brown-mid) 100%);
+    color: var(--cream-card);
+    padding: 64px 24px;
+    text-align: center;
+  }
+  .cta-inner {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .cta h2 {
+    font-family: 'Georgia', serif;
+    font-weight: 700;
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    margin-bottom: 14px;
+    color: var(--cream-card);
+  }
+  .cta p {
+    color: var(--cream-deep);
+    margin-bottom: 30px;
+    font-size: 1rem;
+  }
+  .cta-btn {
+    display: inline-block;
+    padding: 14px 32px;
+    background: var(--gold);
+    color: var(--brown-deep);
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+  }
+  .cta-btn:hover {
+    background: var(--cream-card);
+    transform: translateY(-2px);
+  }
+  .cta-contact {
+    margin-top: 24px;
+    font-size: 0.9rem;
+    color: var(--cream-deep);
+  }
+  .cta-contact a {
+    color: var(--gold);
+    text-decoration: none;
+    margin: 0 6px;
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: #2A1810;
+    color: var(--cream-deep);
+    padding: 28px 24px;
+    text-align: center;
+    font-size: 0.85rem;
+  }
+  footer .meta {
+    opacity: 0.7;
+    margin-top: 8px;
+    font-size: 0.78rem;
+  }
+  footer a {
+    color: var(--gold);
+    text-decoration: none;
+    margin: 0 8px;
+    font-weight: 600;
+  }
+
+  @media print {
+    .topnav, .cta { break-inside: avoid; }
+    .section { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="topnav">
+  <a href="#top" class="brand">
+    <svg class="brand-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <rect x="6" y="6" width="3" height="28" fill="#3D2818"/>
+      <rect x="13" y="6" width="3" height="28" fill="#3D2818"/>
+      <rect x="20" y="6" width="3" height="28" fill="#3D2818"/>
+      <rect x="27" y="6" width="3" height="28" fill="#3D2818"/>
+      <rect x="3" y="3" width="34" height="4" fill="#3D2818"/>
+      <rect x="3" y="34" width="34" height="3" fill="#3D2818"/>
+    </svg>
+    <div>
+      <div class="brand-name">SIRTIKA</div>
+      <span class="brand-tag">Revenue Growth Architecture</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#problem">Problem</a>
+    <a href="#crm-vs-som">CRM vs SOM</a>
+    <a href="#diagnosys">Diagnosys</a>
+    <a href="#deliverables">Deliverables</a>
+    <a href="#contact" class="cta-link">Start →</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <svg class="logo-mark" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+      <rect x="9" y="10" width="4" height="40" fill="#3D2818"/>
+      <rect x="19" y="10" width="4" height="40" fill="#3D2818"/>
+      <rect x="29" y="10" width="4" height="40" fill="#3D2818"/>
+      <rect x="39" y="10" width="4" height="40" fill="#3D2818"/>
+      <rect x="4" y="6" width="52" height="5" fill="#3D2818"/>
+      <rect x="4" y="50" width="52" height="4" fill="#3D2818"/>
+    </svg>
+    <div class="eyebrow">REVENUE GROWTH ARCHITECTURE</div>
+    <h1>Build a Predictable Sales Operating Model</h1>
+    <div class="subtitle">Start with Diagnosys to identify gaps — then install a system that drives revenue predictability.</div>
+    <div class="tag-row">
+      <span class="tag primary">SIRTIKA™</span>
+      <span class="tag">B2B REVENUE SYSTEMS</span>
+      <span class="tag">SALES OPERATING MODEL</span>
+    </div>
+    <div class="author-line">Naveenn Suri &middot; <a href="https://www.sirtika.com">www.sirtika.com</a></div>
+  </div>
+</header>
+
+<!-- ============ SECTION 1: WE BUILD PREDICTABLE REVENUE SYSTEMS ============ -->
+<section class="section alt">
+  <div class="container">
+    <div class="section-head">
+      <h2>We build predictable <em>revenue systems.</em></h2>
+      <div class="lead">Not training. Not coaching. The system itself.</div>
+      <p>SIRTIKA™ helps B2B technology companies move from founder-driven sales to predictable, system-driven revenue. We do not offer workshops or motivational frameworks — we install the operating architecture that makes revenue repeatable, measurable, and scalable without depending on any single individual.</p>
+      <p style="margin-top: 14px;">The entry path is straightforward: start with <strong>Diagnosys</strong> to identify the precise gaps in your current revenue engine. Then build a <strong>Sales Operating Model</strong> that transforms how your team targets, engages, and closes — making revenue predictable by design, not by effort.</p>
+    </div>
+
+    <!-- Process: Diagnosys → Design → Deploy → Predictability -->
+    <div class="process">
+      <div class="process-step">
+        <div class="step-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F5EFE5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="16.5" y1="16.5" x2="21" y2="21"/>
+          </svg>
+        </div>
+        <h3>Diagnosys</h3>
+        <p>Identify precise revenue gaps</p>
+      </div>
+      <div class="process-step">
+        <div class="step-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F5EFE5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+            <path d="M2 2l7.586 7.586"/>
+          </svg>
+        </div>
+        <h3>Design</h3>
+        <p>Craft a tailored operating model</p>
+      </div>
+      <div class="process-step">
+        <div class="step-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F5EFE5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </div>
+        <h3>Deploy</h3>
+        <p>Implement processes and tools</p>
+      </div>
+      <div class="process-step">
+        <div class="step-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F5EFE5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <path d="M9 12l2 2 4-4"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+          </svg>
+        </div>
+        <h3>Predictability</h3>
+        <p>Make revenue repeatable by design</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <svg class="callout-icon" viewBox="0 0 24 24" fill="none" stroke="#8E6B2E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+        <line x1="12" y1="9" x2="12" y2="13"/>
+        <line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+      <div>
+        <strong>Strong team. Good activity. Still… inconsistent revenue.</strong>
+        <p>Most companies don't have a sales problem. They have a structure problem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 2: THE PROBLEM ============ -->
+<section class="section" id="problem">
+  <div class="container">
+    <div class="section-head">
+      <h2>The Problem Most B2B Companies Don't See</h2>
+      <p>Revenue inconsistency is rarely a talent issue. It is almost always a structural one. When there is no defined system governing how deals are sourced, progressed, and closed, performance becomes entirely dependent on individual effort and instinct — which means results vary wildly from quarter to quarter.</p>
+    </div>
+
+    <div class="problem-grid">
+      <div class="problem-item">
+        <div class="problem-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <div>
+          <h3>No CXO-Level Meetings</h3>
+          <p>Sales teams cannot access decision-makers consistently or credibly.</p>
+        </div>
+      </div>
+      <div class="problem-item">
+        <div class="problem-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18"/>
+            <path d="M7 12l3-3 4 4 6-6"/>
+          </svg>
+        </div>
+        <div>
+          <h3>No Pipeline Clarity</h3>
+          <p>Deals sit in ambiguous stages with no clear next action or exit criteria.</p>
+        </div>
+      </div>
+      <div class="problem-item">
+        <div class="problem-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </div>
+        <div>
+          <h3>No Governance Rhythm</h3>
+          <p>No structured cadence for reviewing, coaching, or forecasting.</p>
+        </div>
+      </div>
+      <div class="problem-item">
+        <div class="problem-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+            <polyline points="16 7 22 7 22 13"/>
+          </svg>
+        </div>
+        <div>
+          <h3>No Predictable Revenue</h3>
+          <p>Every quarter begins with uncertainty and ends with a scramble.</p>
+        </div>
+      </div>
+    </div>
+
+    <p style="margin-top: 30px; color: var(--brown-mid); line-height: 1.65;">Revenue is <strong>individual-driven</strong>, not <strong>process-driven</strong>. When the best salesperson leaves, or the founder steps back, the pipeline collapses. There is no system holding it together — no playbooks, no governance, no structured methodology that the team can execute independently.</p>
+
+    <p style="margin-top: 14px; color: var(--brown-mid); line-height: 1.65;">The result is a business that grows in bursts and stalls in gaps, never achieving the compounding momentum that a structured revenue engine produces. Heroic effort cannot substitute for repeatable architecture.</p>
+
+    <div class="pull-quote">
+      <p>CRM tells you what happened. SOM drives what will happen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 3: CRM VS SOM ============ -->
+<section class="section alt" id="crm-vs-som">
+  <div class="container">
+    <div class="section-head">
+      <h2>CRM vs. Sales Operating Model</h2>
+      <p>Most companies invest heavily in their CRM and assume it is their sales system. It is not. A CRM is a record-keeping tool. A Sales Operating Model is an execution engine. Understanding the difference is the first step toward building predictable revenue.</p>
+    </div>
+
+    <div class="compare">
+      <div class="compare-card crm">
+        <span class="label">CRM</span>
+        <h3>System of Record</h3>
+        <ul>
+          <li>Stores pipeline data and activity logs</li>
+          <li>Tracks deals, contacts, and history</li>
+          <li>Reports on past performance</li>
+        </ul>
+        <div class="note">But it does not create demand, move deals forward, enforce discipline, or tell your team what to do next. It is a mirror, not a map.</div>
+      </div>
+      <div class="compare-card som">
+        <span class="label">SOM</span>
+        <h3>Execution System</h3>
+        <ul>
+          <li>Books CXO-level meetings consistently</li>
+          <li>Converts pipeline into closed deals</li>
+          <li>Builds value and ROI assets for buyers</li>
+          <li>Installs a governance rhythm across the team</li>
+          <li>Creates ownership and accountability</li>
+          <li>Makes the forecast reliable and defensible</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pull-quote" style="margin-top: 36px;">
+      <p><strong style="font-style: normal; color: var(--brown-deep);">CRM tells you where you are. SOM decides where you go.</strong><br>A good sales function is not heroic. It is predictable and repeatable.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 4: DIAGNOSYS ============ -->
+<section class="section" id="diagnosys">
+  <div class="container">
+    <div class="section-head">
+      <h2>Start with SIRTIKA™ <em>Diagnosys</em></h2>
+      <p>You cannot fix what you have not measured. Diagnosys gives you the clarity to act with precision — not assumption.</p>
+    </div>
+
+    <h3 style="font-family: Georgia, serif; color: var(--brown-deep); margin-top: 24px; font-size: 1.2rem;">What We Assess</h3>
+    <div class="pillars">
+      <div class="pillar">
+        <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/>
+          <line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/>
+          <circle cx="12" cy="12" r="4"/>
+        </svg>
+        <h4>Traction</h4>
+        <p>Pipeline health, lead sources, and top-of-funnel quality.</p>
+      </div>
+      <div class="pillar">
+        <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+          <polyline points="17 6 23 6 23 12"/>
+        </svg>
+        <h4>Kinetic</h4>
+        <p>Deal velocity, stage progression, and conversion rates.</p>
+      </div>
+      <div class="pillar">
+        <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <line x1="9" y1="9" x2="15" y2="9"/>
+          <line x1="9" y1="15" x2="15" y2="15"/>
+        </svg>
+        <h4>Governance</h4>
+        <p>Meeting rhythm, review cadence, and accountability structures.</p>
+      </div>
+      <div class="pillar">
+        <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="1" x2="12" y2="23"/>
+          <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+        </svg>
+        <h4>Revenue</h4>
+        <p>ICP definition, pricing logic, and deal size distribution.</p>
+      </div>
+      <div class="pillar">
+        <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="8.5" cy="7" r="4"/>
+          <polyline points="17 11 19 13 23 9"/>
+        </svg>
+        <h4>Talent</h4>
+        <p>Team capability, role clarity, and skill gaps.</p>
+      </div>
+    </div>
+
+    <h3 style="font-family: Georgia, serif; color: var(--brown-deep); margin-top: 40px; font-size: 1.2rem;">What You Receive</h3>
+    <div class="outputs">
+      <div class="output-card">
+        <div class="num">01</div>
+        <h4>Maturity Score</h4>
+        <p>A benchmarked score across all five dimensions of your revenue engine.</p>
+      </div>
+      <div class="output-card">
+        <div class="num">02</div>
+        <h4>Revenue-at-Risk</h4>
+        <p>Quantified exposure from structural gaps in your current system.</p>
+      </div>
+      <div class="output-card">
+        <div class="num">03</div>
+        <h4>Gap List</h4>
+        <p>A prioritised list of what is missing, broken, or misaligned.</p>
+      </div>
+      <div class="output-card">
+        <div class="num">04</div>
+        <h4>90-Day Roadmap</h4>
+        <p>A sequenced action plan you can begin executing immediately.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 5: 24 DELIVERABLES ============ -->
+<section class="section alt" id="deliverables">
+  <div class="container">
+    <div class="section-head">
+      <h2>Sales Operating Model — <em>24 Structured Deliverables</em></h2>
+      <p>The full kit installed during a SOM engagement. Every deliverable carries a defined owner and runs on a cadence. Together they form the operating system.</p>
+    </div>
+
+    <!-- TARGET + ENGAGE -->
+    <div class="deliverables-section">
+      <div class="deliverables-group">
+        <span class="group-label">TARGET + ENGAGE</span>
+        <div class="deliverables-grid">
+          <div class="deliverable">
+            <div class="num">01</div>
+            <h4>Diagnostic Report</h4>
+            <p>Maturity score, revenue-at-risk, and 90-day roadmap.</p>
+          </div>
+          <div class="deliverable">
+            <div class="num">02</div>
+            <h4>ICP + Account List</h4>
+            <p>Defined Ideal Customer Profile and structured account targeting.</p>
+          </div>
+          <div class="deliverable">
+            <div class="num">03</div>
+            <h4>Buyer Personas</h4>
+            <p>Decision-maker triggers, objections, and messaging by role.</p>
+          </div>
+          <div class="deliverable">
+            <div class="num">04</div>
+            <h4>Inside Sales Playbook</h4>
+            <p>Structured outreach sequences across all channels.</p>
+          </div>
+          <div class="deliverable">
+            <div class="num">05</div>
+            <h4>CXO Conversation Playbook</h4>
+            <p>Executive meeting framework for senior-level engagement.</p>
+          </div>
+          <div class="deliverable">
+            <div class="num">06</div>
+            <h4>ISE Pitch Deck + Industry Decks</h4>
+            <p>First-meeting narrative and sector-specific positioning assets.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLOSE -->
+      <div class="deliverables-group">
+        <span class="group-label" style="background: var(--terracotta);">CLOSE</span>
+        <div class="deliverables-grid">
+          <div class="deliverable">
+            <div class="num">07</div>
+            <h4>Stage-Gated Pipeline</h4>
+            <p>An 8-stage deal progression system with clear exit criteria at every stage.</p>
+          </div>
+          <div class="deliverable">
+            <div class="num">08</div>
+            <h4>ROI Proposal Template</h4>
+            <p>Business-case driven proposals that justify investment at the CXO level.</p>
+          </div>
+          <div class="deliverable">
+            <div class="num">09</div>
+            <h4>Pricing Framework</h4>
+            <p>Discount logic, approval controls, and margin protection guardrails.</p>
+          </div>
+          <div class="deliverable">
+            <div class="num">10</div>
+            <h4>Objection Playbook</h4>
+            <p>Standard B2B objection handling mapped to buyer stage and persona.</p>
+          </div>
+          <div class="deliverable">
+            <div class="num">11</div>
+            <h4>Deal Acceleration Plan</h4>
+            <p>A structured playbook to diagnose and revive stalled deals.</p>
+          </div>
+        </div>
+        <div class="deliverables-note">
+          <svg class="deliverables-note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <div>These deliverables define targeting, engagement, and conversion — the full arc from first contact to closed deal.</div>
+        </div>
+      </div>
+
+      <!-- GOVERN -->
+      <div class="deliverables-group govern">
+        <span class="group-label">GOVERN</span>
+        <div class="deliverables-grid">
+          <div class="deliverable">
+            <div class="num">12</div>
+            <h4>Governance Charter</h4>
+            <p>Defined meeting rhythm and accountability structure across the sales team.</p>
+          </div>
+          <div class="deliverable">
+            <div class="num">13</div>
+            <h4>Pipeline Review Deck</h4>
+            <p>Weekly deal tracking format for structured review conversations.</p>
+          </div>
+          <div class="deliverable">
+            <div class="num">14</div>
+            <h4>CEO Dashboard + Forecasting Model</h4>
+            <p>Executive visibility and pipeline clarity for reliable quarterly forecasting.</p>
+          </div>
+          <div class="deliverable">
+            <div class="num">15</div>
+            <h4>Sales Operating Manual</h4>
+            <p>The complete system runbook — every process, every standard, in one place.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCALE -->
+      <div class="deliverables-group scale">
+        <span class="group-label">SCALE</span>
+        <div class="deliverables-grid">
+          <div class="deliverable">
+            <div class="num">16</div>
+            <h4>Execution Plan</h4>
+            <p>A 30-day activation sequence to operationalise the full SOM immediately.</p>
+          </div>
+          <div class="deliverable">
+            <div class="num">17</div>
+            <h4>Campaign Calendar</h4>
+            <p>Demand generation alignment across outbound, inbound, and partner channels.</p>
+          </div>
+          <div class="deliverable">
+            <div class="num">18</div>
+            <h4>Partner Strategy + Compensation Model</h4>
+            <p>Ecosystem growth framework and incentive design with territory logic.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Before/After/What Changes -->
+    <div class="change-grid">
+      <div class="change-col">
+        <h4>Before SOM</h4>
+        <ul>
+          <li>Founder drives all revenue personally</li>
+          <li>Forecast is a guess, not a system output</li>
+          <li>Pipeline is unclear and unstructured</li>
+        </ul>
+      </div>
+      <div class="change-col">
+        <h4>After SOM</h4>
+        <ul>
+          <li>Team drives pipeline independently</li>
+          <li>Forecast is defensible and data-backed</li>
+          <li>Pipeline is structured, staged, and visible</li>
+        </ul>
+      </div>
+      <div class="change-col">
+        <h4>What Changes</h4>
+        <ul>
+          <li>Predictable pipeline, quarter after quarter</li>
+          <li>Better conversion at every stage</li>
+          <li>Reduced founder dependency across the function</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta" id="contact">
+  <div class="cta-inner">
+    <h2>Start with a SIRTIKA™ Diagnosys</h2>
+    <p>Two weeks. Clear visibility into your revenue engine. A roadmap you can act on immediately.</p>
+    <a href="mailto:n.suri@sirtika.com?subject=SIRTIKA%20Diagnosys%20Inquiry" class="cta-btn">Start the Diagnosys →</a>
+    <div class="cta-contact">
+      Naveenn Suri &middot; <a href="mailto:n.suri@sirtika.com">n.suri@sirtika.com</a> &middot; <a href="https://www.sirtika.com">www.sirtika.com</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div>
+    <a href="mailto:n.suri@sirtika.com">n.suri@sirtika.com</a> &middot;
+    <a href="https://www.sirtika.com">www.sirtika.com</a>
+  </div>
+  <div class="meta">CONFIDENTIAL &middot; &copy; SIRTIKA™ Revenue Growth Architecture</div>
+</footer>
+
+</body>
+</html>
